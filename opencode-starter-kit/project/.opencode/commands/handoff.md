@@ -2,12 +2,14 @@
 description: Write a status note so a fresh session can continue the work
 agent: build
 ---
-Write .opencode/handoff.md (replace it if it exists) so that a new session with no memory of this one can continue. Include:
+Use this at a unit-of-work boundary, or when older conversation context interferes with the next change. If the plan or overview already suffices, point to the exact next step there.
 
-- Task: what we are doing and why. Name the plan file if there is one.
-- Done: what is finished and committed.
-- Current state: work in progress, uncommitted changes, failing tests.
-- Next: the exact next step.
-- Learned: decisions and pitfalls from this session that are not written down anywhere else.
+Otherwise write .opencode/handoff.md (replace it if it exists) so a fresh session can continue. Include:
 
-At most 300 words. Then tell me to start a new session and type: Read .opencode/handoff.md and continue.
+- Task and goal, with the plan and milestone if present.
+- Finished work, commits and files changed.
+- Uncommitted work, checks actually run and remaining failures.
+- The next action, its architecture sources and acceptance check.
+- Decisions and pitfalls the next session needs.
+
+Use at most 300 words. Give the user the instruction to start a fresh session and read .opencode/handoff.md.

@@ -2,6 +2,6 @@
 description: Plan a feature against the architecture (no code changes)
 agent: planner
 ---
-Plan this feature: $ARGUMENTS
+Classify and plan this frontend request: $ARGUMENTS
 
-Write the plan to .opencode/plans/<short-feature-name>.md, using lowercase words joined by hyphens for the name.
+Read the relevant architecture and inspect the code. For a small change, return DIRECT IMPLEMENTATION with the builder's starting instructions and write no plan. For a medium or large change, use the planner's bounded format and run its validator.
