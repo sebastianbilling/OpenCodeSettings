@@ -15,7 +15,18 @@ Before you plan, design or change code:
 4. If the architecture does not cover something, say so and propose an option. Never invent architecture.
 5. Later decisions are in `docs/decisions/`. A decision overrides the chapter it names.
 
-For architecture questions you can delegate to the `architect` subagent. It reads the chapters in its own context and returns a short answer with sources.
+Use the read-only architect for a broad question, a conflict, or a rule you cannot interpret from the chapters and decisions. The builder and planner do their own lookup for routine work. After a change to a chapter or decision, update the map and essentials as needed, run `node tools/check-architecture.mjs`, and repeat 5–10 real retrieval probes. A passing script verifies links and freshness. A person judges whether the index points to the right chapter.
+
+## Choose the route before editing
+
+| Size | Example | Entry point and finish |
+| --- | --- | --- |
+| Small | Local renderer fix or isolated component behavior with a known check | Start a fresh Build session with the request. Cite the chapter, state the observable outcome and exact check, make the change and run the check. Save no plan. Use /arch-review for sensitive changes or the team's review gate. |
+| Medium | Several files within one subsystem or an established contract | /plan-feature saves one plan. Resolve open questions. Use /implement <plan-name> [step] with its validated steps. Review the diff before commit. |
+| Large | A new renderer/preload/main boundary, a package split, or independently deliverable features | /plan-feature saves a large plan. Resolve open questions, validate, then /split-plan <plan-name>. Run /milestone <plan-name> <number> in a fresh Build session per milestone, verify and review. |
+
+If investigation changes the size, explain which new scope, dependency or boundary changed the route. Use /handoff when the work changes units or the session becomes difficult to follow. A saved plan or milestone overview is usually enough to resume.
+
 
 ## How to work
 
@@ -33,7 +44,7 @@ For architecture questions you can delegate to the `architect` subagent. It read
 
 ## Commands
 
-All tried on this machine. Use exactly these.
+During setup, replace the examples below with commands you have run on this machine, including any required working directory. Record the resolved Electron version from the application's lockfile or installed package: **<exact Electron version>**. Verify renderer, preload and main-process checks against this version. During a task, use the populated commands. If a required check is missing, identify the gap and report what can actually be verified.
 
 | Task | Command |
 | --- | --- |
@@ -44,6 +55,24 @@ All tried on this machine. Use exactly these.
 | Type check | `<npx tsc --noEmit>` |
 | Lint | `<npm run lint>` |
 | Start locally | `<npm run dev>` |
+| IPC caller and handler contract tests | <commands and working directories from this repo> |
+| Preload API shape and failure cases | <command from this repo> |
+| Electron integration or smoke launch | <command and expected window/interaction> |
+| Persistence round trip or migration | <command from this repo> |
+
+## Verification for Electron changes
+
+Use the existing app test framework. Select all rows touched by the change. Record each command and its outcome. For a manual smoke check, record the launch command, action and observed result. Close any remaining verification gap before marking a step or milestone done.
+
+| Change | Evidence needed |
+| --- | --- |
+| Renderer logic or component | Focused unit/component test and available typecheck/lint. |
+| IPC contract | Exercise caller and handler, including invalid input or a failure response. |
+| Preload | Check the exposed API and its error behavior. |
+| Window or main-process lifecycle | Electron integration test or local smoke launch covering the changed lifecycle. |
+| Persistence or configuration | Round-trip or migration check, including old data when affected. |
+| Cross-process feature | Renderer check, IPC/preload check, and a smoke test of the complete interaction. |
+| Architecture boundary | Cite the allowed dependency or bridge and run any existing boundary check. Record an unambiguous path/import rule with examples before adding a new checker. |
 
 ## Project structure
 
